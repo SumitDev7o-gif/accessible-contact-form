@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+}
+
+body { margin: 0; min-width: 320px; }
+.page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 18px 20px; }
+.contact-card {
+  width: min(100%, 650px);
+  background: #fff;
+  border: 1px solid #e1e7f0;
+  border-radius: 20px;
+  padding: clamp(24px, 5vw, 46px);
+  box-shadow: 0 18px 55px rgba(25, 42, 75, .09);
+}
+.eyebrow { margin: 0 0 10px; color: #5268c8; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1.1; }
+.intro { margin: 14px 0 30px; color: #596579; line-height: 1.6; }
+.field { margin-bottom: 21px; }
+label { display: block; margin-bottom: 8px; font-weight: 700; }
+label span, .required-note span { color: #c62828; }
+input, textarea {
+  display: block;
+  width: 100%;
+  border: 1.5px solid #b9c3d2;
+  border-radius: 9px;
+  padding: 13px 14px;
+  color: #172033;
+  background: #fff;
+  font: inherit;
+  line-height: 1.4;
+}
+textarea { resize: vertical; min-height: 130px; }
+input:focus, textarea:focus, button:focus-visible, .status:focus-visible {
+  outline: 3px solid #9bb5ff;
+  outline-offset: 2px;
+  border-color: #425bd3;
+}
+.hint { margin: 6px 0 0; color: #657187; font-size: .88rem; }
+.error { margin: 6px 0 0; color: #b42318; font-size: .9rem; font-weight: 650; }
+[aria-invalid="true"] { border-color: #b42318; }
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 15px 20px;
+  background: #354fc4;
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+button:hover { background: #263da8; }
+button:active { transform: translateY(1px); }
+.status { min-height: 1.5em; margin: 14px 0 0; color: #176b3a; font-weight: 650; }
+.status:empty { display: none; }
+.required-note { margin: 12px 0 0; color: #657187; font-size: .85rem; }
+footer { padding-top: 22px; color: #68748a; font-size: .85rem; text-align: center; }
+@media (max-width: 480px) {
+  .page { padding: 18px 12px; justify-content: flex-start; }
+  .contact-card { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color .15s ease, transform .15s ease; }
+}
